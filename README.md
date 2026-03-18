@@ -1,4 +1,4 @@
-# pblJava
+# PBL do 3º semestre de Engenharia da Computação - UEFS
 
 > Repositório dedicado ao desenvolvimento de atividades e projetos baseados na metodologia **PBL (Problem-Based Learning)** utilizando a linguagem de programação **Java**.
 
