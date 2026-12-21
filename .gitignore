@@ -27,3 +27,9 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+target/
+.idea/
+*.iml
+*.log
+*.bak
+/midias_app_data.json

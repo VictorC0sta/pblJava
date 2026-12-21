@@ -26,11 +26,12 @@ O objetivo central é consolidar os conceitos de programação orientada a objet
 ## Estrutura do Repositório
 
 ```
-pblJava/
-└── pbl01/          # Primeiro problema — solução e implementação em Java
+src/
+├── main/java/      # Código da aplicação
+└── test/java/      # Testes automatizados
 ```
 
-> Novos problemas serão adicionados progressivamente ao longo do curso/disciplina.
+O projeto usa Maven para build e gerenciamento de dependências.
 
 ---
 
@@ -38,9 +39,9 @@ pblJava/
 
 | Tecnologia | Versão Recomendada |
 |---|---|
-| Java (JDK) | 17 ou superior |
+| Java (JDK) | 21 |
 | IDE | IntelliJ IDEA / Eclipse / VS Code |
-| Build Tool | Maven ou Gradle (opcional) |
+| Build Tool | Maven |
 
 ---
 
@@ -48,9 +49,9 @@ pblJava/
 
 Antes de executar qualquer projeto, certifique-se de ter instalado:
 
-- [Java JDK 17+](https://www.oracle.com/java/technologies/javase-downloads.html)
+- [Java JDK 21](https://www.oracle.com/java/technologies/javase-downloads.html)
+- [Maven](https://maven.apache.org/install.html)
 - Uma IDE de sua preferência (IntelliJ IDEA, Eclipse ou VS Code com extensão Java)
-- [Git](https://git-scm.com/)
 
 ---
 
@@ -68,17 +69,13 @@ git clone https://github.com/VictorC0sta/pblJava.git
 cd pblJava/pbl01
 ```
 
-3. **Compile e execute o projeto pela sua IDE ou via terminal:**
+3. **Compile, teste e execute pela pasta do projeto:**
 
 ```bash
-# Compilar
-javac Main.java
-
-# Executar
-java Main
+mvn -B -q test
+mvn -B -q package
+mvn -B -q exec:java -Dexec.mainClass=Main
 ```
-
-> Os passos de compilação podem variar de acordo com a estrutura de pacotes de cada subprojeto.
 
 ---
 
