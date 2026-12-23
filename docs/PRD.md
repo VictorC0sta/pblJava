@@ -82,6 +82,22 @@ O escopo e os critérios verificáveis estão detalhados em [MVP.md](MVP.md). De
 - Testes automatizados para regras do domínio, autorização por proprietário e persistência; CI deve executar os testes relevantes a cada alteração.
 - A demonstração hospedada, se publicada, deve usar dados de teste e configuração segura, sem expor segredos.
 
+### Direção visual inicial
+
+Estas escolhas orientam a primeira versão funcional do frontend; são tokens conceituais, não valores finais de design. Não foram definidos códigos hexadecimais, escalas tipográficas nem regras detalhadas de contraste.
+
+| Token ou padrão | Direção escolhida |
+| --- | --- |
+| `color.surface` | Papel/creme, com caráter editorial |
+| `color.primary` | Verde profundo |
+| `color.accent` | Terracota |
+| `font.display` | Bricolage Grotesque para títulos |
+| `font.body` | DM Sans para texto de interface e leitura |
+| Página inicial | Descobrir como página de entrada, com busca e catálogo em destaque |
+| Navegação principal | Acesso claro a Descobrir, Meu diário e Perfil |
+
+Bricolage Grotesque e DM Sans são a direção tipográfica escolhida; ambas estão disponíveis no Google Fonts. Definir fallback, carregamento, valores exatos de cor, estados, espaçamento e validação de contraste fará parte da implementação do frontend. Depois que as telas funcionais existirem, o sistema visual poderá ser refinado no Figma; esse refinamento não é pré-requisito para começar o backend nem para entregar a primeira interface funcional.
+
 ## 10. Stack e transição propostas
 
 | Camada | Estado observado | Alvo do planejamento |
@@ -93,6 +109,14 @@ O escopo e os critérios verificáveis estão detalhados em [MVP.md](MVP.md). De
 | Hospedagem | Não há aplicação web publicada no estado observado | Vercel é a opção inicialmente considerada para a demonstração; ainda é preciso validar como hospedar a API Java e o PostgreSQL, além de definir domínio e configuração |
 
 A escolha de Spring Boot e Flyway é uma recomendação de implementação compatível com o pedido e com o documento de referência, não uma decisão já codificada. Foi confirmado que não há dados reais a migrar; manter a aplicação de terminal como referência continua sendo uma opção, sem necessidade de migração de dados pessoais.
+
+### Fases de desenvolvimento
+
+O desenvolvimento será incremental e backend-first:
+
+1. **Backend/API e persistência:** preparar domínio, PostgreSQL e migrações; implementar e testar os endpoints do catálogo, autenticação e diário privado.
+2. **Frontend funcional:** depois da API e persistência do MVP estarem utilizáveis, construir a interface React + Tailwind CSS e conectá-la aos fluxos implementados, aplicando a direção visual inicial desta seção.
+3. **Refinamento visual:** após a primeira interface funcional, revisar páginas e tokens no Figma e só então planejar ajustes de design. O refinamento é posterior, não bloqueia a entrega funcional inicial.
 
 ### Implicações do estado atual
 
@@ -119,6 +143,8 @@ Para suportar várias contas privadas, a evolução deve separar ficha de catál
 - **Diário:** nota e resenha podem ser registradas independentemente do status. Marcar uma obra como concluída define a data de conclusão atual; sair desse status limpa essa data. Não haverá histórico de transições no MVP.
 - **Dados existentes:** não há dados reais a migrar.
 - **Hospedagem:** Vercel é a opção inicialmente considerada para a demonstração; a hospedagem do backend Java e do PostgreSQL precisa ser definida.
+- **Direção visual inicial:** paleta editorial papel/creme, verde profundo e terracota; Bricolage Grotesque nos títulos e DM Sans no corpo; página inicial Descobrir com busca e catálogo em destaque e navegação para Meu diário e Perfil. Tokens conceituais podem ser refinados no Figma depois da primeira interface funcional.
+- **Fases:** backend/API e persistência primeiro; frontend funcional React/Tailwind depois; refinamento visual no Figma posteriormente.
 
 ## 13. Decisões ainda pendentes
 

@@ -6,6 +6,10 @@
 
 O repositório já tem Java 21, Maven, modelos de mídia, persistência local Gson/JSON, testes JUnit e CI que roda testes Maven. Isso é a base observada, não uma implementação de API web. Não reimplementar como “novo” o que já funciona; validar e cobrir o comportamento antes de substituir.
 
+## Fases de entrega
+
+O trabalho é backend-first: concluir e testar API e persistência antes de iniciar o frontend funcional; então conectar React + Tailwind CSS aos endpoints, aplicando os tokens visuais iniciais do PRD. A revisão no Figma é uma etapa posterior à primeira experiência funcional e não bloqueia o MVP.
+
 | ID | Entrega | Prioridade | Tam. | Depende de | Critério de conclusão |
 | --- | --- | --- | --- | --- | --- |
 | B00 | Confirmar políticas abertas do PRD e regras de aceite do MVP | P0 | P | — | Fonte/volume do catálogo, busca/desempenho, recuperação/exclusão/retenção, acesso futuro de usuários e colaboradores, hospedagem completa e políticas de privacidade estão registrados como decisão ou pendência com responsável; decisões já confirmadas de categoria, nota/data, autenticação e ausência de dados reais não são reabertas |
@@ -16,7 +20,7 @@ O repositório já tem Java 21, Maven, modelos de mídia, persistência local Gs
 | B05 | Definir e carregar catálogo curado inicial | P1 | M | B00, B03 | Dataset de teste/seed cobre livros, filmes e séries; critérios de elegibilidade e proveniência são documentados; execução repetida não cria duplicatas |
 | B06 | Implementar cadastro, autenticação e autorização por proprietário | P1 | G | B03, B04 | Cadastro por e-mail/senha e login Google funcionam; senha não é armazenada em texto puro; testes provam que conta A não lê/edita/exclui registros da conta B; sem cadastro público externo no MVP |
 | B07 | Expor catálogo, ficha, busca e filtros pela API | P1 | M | B03, B05, B04 | API permite consultar fichas, buscar por título e filtrar por tipo, gênero e ano; dados ausentes e resultado vazio têm comportamento documentado |
-| B08 | Inicializar frontend React e Tailwind | P1 | M | B00 | Aplicação web inicializa com configuração reproduzível, layout acessível e responsivo; nenhuma funcionalidade é apresentada como pronta sem estar ligada à API |
+| B08 | Inicializar frontend React e Tailwind com tokens iniciais | P1 | M | B07, B10 | Depois de catálogo e diário estarem disponíveis pela API, aplicação web inicializa com configuração reproduzível, layout acessível e responsivo, paleta editorial, fontes escolhidas e página Descobrir; nenhuma funcionalidade é apresentada como pronta sem estar ligada à API |
 | B09 | Implementar navegação, busca e ficha no frontend | P1 | G | B07, B08 | Visitante pesquisa, combina filtros, vê estados de carregamento/erro/vazio e abre ficha sem acessar dados privados |
 | B10 | Implementar API de diário privado | P1 | G | B06, B03, B04 | Usuário cria/lista/edita/remove um registro por obra; valida status, nota opcional e propriedade; falhas não são reportadas como sucesso |
 | B11 | Implementar fluxos de conta e diário no frontend | P1 | G | B06, B09, B10 | Usuário autenticado mantém status, nota e resenha; estados sem autenticação e erro são claros; nenhuma resenha de outra conta aparece |
@@ -27,14 +31,15 @@ O repositório já tem Java 21, Maven, modelos de mídia, persistência local Gs
 | B16 | Adicionar sugestão e curadoria de obras | P3 | G | MVP validado, B05 | Fluxo de submissão, duplicatas, moderação, responsabilidades e termos de conteúdo definidos antes da implementação |
 | B17 | Avaliar fontes externas de metadados | P3 | M | B00, B05 | Termos, atribuição, limites, cobertura nacional e plano de falha aprovados; nenhuma integração é assumida antecipadamente |
 | B18 | Avaliar listas, seguir pessoas e feed | P3 | G | MVP validado, B06, B14 | Decisão de privacidade/moderação e métricas de valor justificam a evolução; backlog próprio define visibilidade e controles |
+| B19 | Refinar sistema visual no Figma | P3 | M | B09, B11, B12 | Após a interface funcional, revisar hierarquia, tokens de cor/tipografia, responsividade e estados no Figma; aprovar ajustes antes de aplicá-los, sem tornar esse refinamento pré-requisito do MVP |
 
 ## Sequência recomendada
 
 1. **Preparar:** B00 e B01.
-2. **Migrar backend/dados:** B02 → B03 → B04, com B05 e B06 antes da API privada e do catálogo integrado.
-3. **Entregar a experiência web:** B07 e B08 habilitam B09; B10 habilita B11; depois B12.
+2. **Backend primeiro:** B02 → B03 → B04; preparar catálogo e autenticação em B05/B06; então concluir a API de catálogo e diário (B07/B10).
+3. **Frontend depois:** quando B07 e B10 estiverem utilizáveis, iniciar B08; então entregar busca/ficha (B09), conta/diário (B11) e perfil (B12), aplicando a direção visual inicial do PRD.
 4. **Demonstrar:** B13. Antes de contas reais, resolver B14 e as políticas listadas no PRD.
-5. **Só após validar o MVP:** reconsiderar B15–B18, sem puxá-los para dentro do MVP por conveniência técnica.
+5. **Refinar e evoluir:** após a interface funcional, considerar B19 no Figma; só após validar o MVP, reconsiderar B15–B18 sem puxá-los para dentro do MVP.
 
 ## Fora da fila do MVP
 
