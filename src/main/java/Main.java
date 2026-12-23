@@ -18,7 +18,6 @@ public class Main {
     public Main() {
         // Construtor intencionalmente vazio
     }
-
     /**
      * Método principal que inicia a aplicação.
      * <p>

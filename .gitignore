@@ -32,4 +32,5 @@ target/
 *.iml
 *.log
 *.bak
+*.tmp
 /midias_app_data.json

@@ -154,7 +154,7 @@ public class Temporada {
      */
     public void avaliar(int avaliacao, String review) {
         if (avaliacao < 1 || avaliacao > 5) {
-            throw new IllegalArgumentException("Avaliação deve ser entre 1 e 5 estrelas");
+            throw new IllegalArgumentException("Nota deve ser entre 1 e 5 estrelas");
         }
         this.avaliacao = avaliacao;
         this.review = review;

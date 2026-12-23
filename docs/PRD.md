@@ -53,10 +53,11 @@ O MVP deve permitir:
 
 1. Consultar um catálogo inicial curado de livros, filmes e séries, pesquisar por título e filtrar por tipo, gênero e ano.
 2. Abrir a ficha de uma obra com seus metadados essenciais.
-3. Criar uma conta e autenticar-se por e-mail/senha ou Google para manter um diário privado.
-4. Manter um registro por usuário e obra, com status `Quero consumir`, `Em andamento`, `Concluído` ou `Abandonado`.
-5. Opcionalmente adicionar nota de 0,5 a 5, em incrementos de 0,5, e resenha ao próprio registro.
-6. Editar ou remover o próprio registro e consultar estatísticas pessoais simples, como total concluído por tipo de obra.
+3. Permitir que visitantes consultem o catálogo e as fichas sem conta; nenhuma escrita ou dado de visitante é persistido no servidor.
+4. Criar uma conta e autenticar-se por e-mail/senha ou Google para manter um diário privado; toda escrita exige conta autenticada.
+5. Manter um registro por usuário e obra, com status `Quero consumir`, `Em andamento`, `Concluído` ou `Abandonado`; séries têm um único status.
+6. Opcionalmente adicionar nota de 0,5 a 5, em incrementos de 0,5, e resenha ao próprio registro. Para séries, a nota é por temporada e a média das temporadas avaliadas é calculada com uma casa decimal e arredondamento `HALF_UP`.
+7. Editar ou remover o próprio registro e consultar estatísticas pessoais simples, como total concluído por tipo de obra.
 
 O escopo e os critérios verificáveis estão detalhados em [MVP.md](MVP.md). Decisões de autenticação, retenção e exclusão de conta não devem ser tratadas como resolvidas por este PRD.
 
@@ -67,7 +68,7 @@ O escopo e os critérios verificáveis estão detalhados em [MVP.md](MVP.md). De
 - Comentários ou resenhas públicas, nota média comunitária ou perfil público.
 - Sugestões de obras por usuários, fila de aprovação ou painel administrativo.
 - Integrações automáticas com TMDB, Google Books, Open Library ou outros serviços.
-- Registro, nota, resenha ou estatísticas por temporada; no MVP, a série é acompanhada como uma obra.
+- Status, resenha ou estatísticas separadas por temporada; a série continua sendo uma obra e tem um único status. As notas por temporada e sua média derivada fazem parte do MVP.
 - Releituras/reassistidas como eventos separados.
 - Aplicativo nativo, reprodução de conteúdo ou venda de livros/ingressos.
 
@@ -129,7 +130,7 @@ O desenvolvimento será incremental e backend-first:
 
 O ponto de entrada abre menus de terminal; `Midia` reúne dados da obra com status, nota, resenha e data de consumo, enquanto `Serie` também contém temporadas e avaliações por temporada. O repositório persiste os modelos em JSON. Não há usuário ou proprietário de registro no domínio atual.
 
-Para suportar várias contas privadas, a evolução deve separar ficha de catálogo (`Obra`) de estado pessoal (`Registro`), com vínculo explícito entre registro e usuário. A aplicação antiga e os testes existentes são referência para o comportamento que se pretende preservar. Foi confirmado que não há dados reais a migrar; temporadas podem permanecer no legado sem fazer parte das telas, API ou estatísticas do MVP.
+Para suportar várias contas privadas, a evolução deve separar ficha de catálogo (`Obra`) de estado pessoal (`Registro`), com vínculo explícito entre registro e usuário. A aplicação antiga e os testes existentes são referência para o comportamento que se pretende preservar. Foi confirmado que não há dados reais a migrar; as notas por temporada pertencem ao diário pessoal, enquanto o modelo de temporadas legado permanece sem alteração.
 
 ## 11. Riscos e respostas
 
@@ -145,6 +146,8 @@ Para suportar várias contas privadas, a evolução deve separar ficha de catál
 
 - **Nome:** ainda não há nome definitivo; “Diário Cultural Brasileiro” é apenas o nome de trabalho usado nestes documentos.
 - **Categorias:** curtas e documentários pertencem à categoria Filme; quadrinhos pertencem à categoria Livro.
+- **Séries:** cada série é uma obra com status único por usuário; as notas são registradas por temporada. A nota geral é a média das temporadas avaliadas, com uma casa decimal e arredondamento `HALF_UP`; uma temporada sem nota não entra no cálculo e uma série sem temporadas avaliadas não tem média.
+- **Visitante:** pode consultar catálogo e fichas sem conta. Toda escrita exige conta autenticada, e nenhum dado de visitante é persistido no servidor.
 - **Público futuro:** intenção de receber usuários externos e colaboradores externos de catálogo; ambos ficam fora do MVP. Papéis, permissões, política de cadastro e operação ainda não estão especificados.
 - **Autenticação:** para o MVP, a direção escolhida é oferecer e-mail/senha e login Google. Isso não decide recuperação de conta, exclusão de dados, retenção nem todos os detalhes de sessão.
 - **Diário:** nota e resenha podem ser registradas independentemente do status. Marcar uma obra como concluída define a data de conclusão atual; sair desse status limpa essa data. Não haverá histórico de transições no MVP.

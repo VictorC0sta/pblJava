@@ -18,3 +18,5 @@ jobs:
           cache: maven
       - name: Run tests
         run: mvn -B -q test
+      - name: Run backend tests
+        run: mvn -B -f backend/pom.xml test

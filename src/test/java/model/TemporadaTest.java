@@ -80,9 +80,10 @@ class TemporadaTest {
     void testAvaliarNotaAbaixoDoMinimo() {
         Temporada temporada = new Temporada(1, 10, 2020);
 
-        assertThrows(IllegalArgumentException.class, () -> {
+        IllegalArgumentException erro = assertThrows(IllegalArgumentException.class, () -> {
             temporada.avaliar(0, "Péssima");
         }, "Deveria lançar IllegalArgumentException para nota 0");
+        assertEquals("Nota deve ser entre 1 e 5 estrelas", erro.getMessage());
 
         assertEquals(0, temporada.getAvaliacao(), "Avaliação deveria permanecer 0");
         assertFalse(temporada.isAvaliada(), "Temporada não deveria estar marcada como avaliada");

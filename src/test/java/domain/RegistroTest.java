@@ -10,6 +10,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,7 +26,7 @@ class RegistroTest {
         assertEquals(LocalDateTime.of(2025, 1, 2, 3, 4, 5), registro.getDataCriacao());
         assertEquals(registro.getDataCriacao(), registro.getDataAtualizacao());
         assertEquals(LocalDate.of(2025, 1, 2), registro.getDataConclusao());
-        assertNull(registro.getUsuarioId());
+        assertEquals(UUID.fromString("00000000-0000-0000-0000-000000000003"), registro.getUsuarioId());
     }
 
     @Test
@@ -112,8 +113,34 @@ class RegistroTest {
                         Clock.fixed(PRIMEIRO_INSTANTE, ZoneOffset.UTC)));
     }
 
+    @Test
+    void requiresAnOwnerForNewDomainRecords() {
+        IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+                () -> new Registro(UUID.randomUUID(), UUID.randomUUID(), null,
+                        StatusRegistro.QUERO_CONSUMIR, null, null,
+                        Clock.fixed(PRIMEIRO_INSTANTE, ZoneOffset.UTC)));
+
+        assertEquals("O identificador do usuário é obrigatório.", erro.getMessage());
+    }
+
+    @Test
+    void requiresUuidForRecordAndWorkIdentifiers() {
+        Clock clock = Clock.fixed(PRIMEIRO_INSTANTE, ZoneOffset.UTC);
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new Registro(null, UUID.randomUUID(), UUID.randomUUID(),
+                        StatusRegistro.QUERO_CONSUMIR, null, null, clock));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Registro(UUID.randomUUID(), null, UUID.randomUUID(),
+                        StatusRegistro.QUERO_CONSUMIR, null, null, clock));
+    }
+
     private Registro registro(StatusRegistro status, BigDecimal nota, String resenha, Clock clock) {
-        return new Registro("registro-1", "obra-1", null, status, nota, resenha, clock);
+        return new Registro(
+                UUID.fromString("00000000-0000-0000-0000-000000000001"),
+                UUID.fromString("00000000-0000-0000-0000-000000000002"),
+                UUID.fromString("00000000-0000-0000-0000-000000000003"),
+                status, nota, resenha, clock);
     }
 
     private static final class MutableClock extends Clock {

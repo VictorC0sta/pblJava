@@ -118,9 +118,10 @@ class MidiaTest {
         Midia midia = new MidiaMock("Título", "Gênero", 2020);
 
         // Testa nota acima do máximo
-        assertThrows(IllegalArgumentException.class, () -> {
+        IllegalArgumentException acimaDoMaximo = assertThrows(IllegalArgumentException.class, () -> {
             midia.avaliar(6, "Excelente");
         });
+        assertEquals("Nota deve ser entre 1 e 5", acimaDoMaximo.getMessage());
 
         // Testa nota abaixo do mínimo
         assertThrows(IllegalArgumentException.class, () -> {

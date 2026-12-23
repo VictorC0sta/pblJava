@@ -7,6 +7,9 @@ import model.Serie;
 import org.junit.jupiter.api.Test;
 import persistence.FakeRepository;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Scanner;
 
@@ -68,5 +71,37 @@ class MidiaCharacterizationTest {
         List<Midia> melhores = controller.listarPorAvaliacao(true);
         assertEquals(livro, melhores.get(0));
         assertEquals(2, melhores.size());
+    }
+
+    @Test
+    void terminalRatingPromptsAndSeriesAverageCallTheValueNota() {
+        FakeRepository repository = new FakeRepository();
+        MidiaController controller = new MidiaController(repository);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
+        try {
+            controller.setScanner(new Scanner(
+                    "Livro\nAutora\nEditora\nISBN\n2020\nDrama\nN\nS\n4\n\n"));
+            controller.coletarDadosLivro();
+            controller.setScanner(new Scanner(
+                    "Filme\nDrama\n2020\n100\nDireção\nRoteiro\nAtor\nOriginal\nPlataforma\nS\n4\n\n"));
+            controller.coletarDadosFilme();
+            controller.setScanner(new Scanner(
+                    "Série\nDrama\n2020\n0\nAtriz\nOriginal\nPlataforma\n1\n8\n2020\n4\n\n"));
+            Serie serie = controller.coletarDadosSerie();
+            controller.cadastrarSerie(serie);
+            serie.exibirDetalhes();
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String text = output.toString(StandardCharsets.UTF_8);
+        assertTrue(text.contains("Nota do livro (1-5 estrelas):"));
+        assertTrue(text.contains("Nota do filme (1-5 estrelas):"));
+        assertTrue(text.contains("Nota da temporada (1-5 estrelas):"));
+        assertTrue(text.contains("Nota média da série 'Série':"));
+        assertTrue(text.contains("Nota Média: 4.0 estrelas"));
+        assertFalse(text.contains("Avaliação"));
     }
 }

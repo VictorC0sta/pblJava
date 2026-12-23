@@ -77,7 +77,7 @@ final class MidiaRegistrationService {
                     !serie.getTemporadas().isEmpty() &&
                     serie.getTemporadas().stream().anyMatch(t -> t != null && t.getAvaliacao() > 0);
             if (hasEvaluation) {
-                System.out.printf("Avaliação média da série '%s': %.1f estrelas%n",
+                System.out.printf("Nota média da série '%s': %.1f estrelas%n",
                         serie.getTitulo(), serie.calcularAvaliacaoMedia());
             }
         } else {
@@ -113,7 +113,7 @@ final class MidiaRegistrationService {
 
             System.out.print("O livro já foi lido? (S/N): ");
             if (input.lerSimNao()) {
-                System.out.print("Avaliação do livro (1-5 estrelas): ");
+                System.out.print("Nota do livro (1-5 estrelas): ");
                 int avaliacao = input.lerAvaliacao();
 
                 System.out.print("Review sobre o livro (opcional): ");
@@ -166,7 +166,7 @@ final class MidiaRegistrationService {
 
             System.out.print("O filme já foi assistido? (S/N): ");
             if (input.lerSimNao()) {
-                System.out.print("Avaliação do filme (1-5 estrelas): ");
+                System.out.print("Nota do filme (1-5 estrelas): ");
                 int avaliacao = input.lerAvaliacao();
 
                 System.out.print("Review sobre o filme (opcional): ");
@@ -227,7 +227,7 @@ final class MidiaRegistrationService {
 
                 Temporada temporada = new Temporada(i, episodios, anoTemporada);
 
-                System.out.print("Avaliação da temporada (1-5 estrelas): ");
+                System.out.print("Nota da temporada (1-5 estrelas): ");
                 int avaliacao = input.lerAvaliacao();
 
                 System.out.print("Review (opcional): ");

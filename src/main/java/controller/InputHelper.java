@@ -122,12 +122,12 @@ final class InputHelper {
             try {
                 String input = lerLinha().trim();
                 if (input.isEmpty()) {
-                    System.out.print("Avaliação não pode ser vazia. Digite um número entre " + minimo + " e " + maximo + ": ");
+                    System.out.print("Nota não pode ser vazia. Digite um número entre " + minimo + " e " + maximo + ": ");
                     continue;
                 }
                 int avaliacao = Integer.parseInt(input);
                 if (avaliacao < minimo || avaliacao > maximo) {
-                    System.out.print("Avaliação deve ser entre " + minimo + " e " + maximo + ". Digite novamente: ");
+                    System.out.print("Nota deve ser entre " + minimo + " e " + maximo + ". Digite novamente: ");
                     continue;
                 }
                 return avaliacao;
