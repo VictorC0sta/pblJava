@@ -1,0 +1,58 @@
+{
+  "livros": [
+    {
+      "autor": "Autora Sintética",
+      "editora": "Editora Teste",
+      "isbn": "000-000",
+      "possuiExemplar": true,
+      "titulo": "Livro Sintético",
+      "genero": "Drama",
+      "ano": 2020,
+      "consumido": true,
+      "avaliacao": 4,
+      "review": "Resenha sintética",
+      "dataConsumido": "2024-02-29"
+    }
+  ],
+  "filmes": [
+    {
+      "duracao": 100,
+      "direcao": "Direção Sintética",
+      "roteiro": "Roteiro Sintético",
+      "elenco": ["Pessoa Um", "Pessoa Dois"],
+      "tituloOriginal": "Synthetic Film",
+      "ondeAssistir": "Plataforma Teste",
+      "titulo": "Filme Sintético",
+      "genero": "Drama",
+      "ano": 2021,
+      "consumido": false,
+      "avaliacao": 0,
+      "review": null,
+      "dataConsumido": null
+    }
+  ],
+  "series": [
+    {
+      "anoEncerramento": 2022,
+      "elenco": ["Pessoa Um"],
+      "tituloOriginal": "Synthetic Series",
+      "ondeAssistir": "Plataforma Teste",
+      "temporadas": [
+        {
+          "numero": 1,
+          "quantidadeEpisodios": 8,
+          "ano": 2022,
+          "avaliacao": 5,
+          "review": "Temporada sintética"
+        }
+      ],
+      "titulo": "Série Sintética",
+      "genero": "Drama",
+      "ano": 2022,
+      "consumido": true,
+      "avaliacao": 5,
+      "review": "Resenha sintética",
+      "dataConsumido": "2024-03-01"
+    }
+  ]
+}
