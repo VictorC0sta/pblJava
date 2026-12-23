@@ -42,7 +42,21 @@ No formato atual, `Midia` reúne o estado pessoal legado:
 
 O arquivo não possui usuário proprietário. Séries mantêm temporadas no legado, com avaliação e resenha por temporada.
 
-O domínio novo (`domain.Registro`) exige UUID de usuário para criar ou alterar um registro. O terminal legado continua operando localmente sem `usuarioId`; essa ausência pertence somente ao modo legado e não deve ser tratada como autorização para escrita no domínio novo. Não há adaptador entre `model.Serie`/`model.Temporada` e as classes novas neste passo. Se um adaptador for criado depois, uma avaliação inteira legada de 1 a 5 pode ser convertida diretamente para `BigDecimal` (por exemplo, `4` para `4.0`), sem perda do valor; notas fracionárias por temporada não existem no JSON legado.
+## Conversão para o domínio novo
+
+`domain.legacy.ConversorLegado` converte livros e filmes para `domain.Obra` e `domain.Registro`, e converte as temporadas de uma série para `domain.Serie`. As regras são:
+
+1. Avaliações inteiras de 1 a 5 viram `BigDecimal` com escala 1, sem alterar o valor (por exemplo, `4` vira `4.0`). A avaliação legada `0` representa ausência e vira nota `null`; nunca é uma nota zero.
+2. `consumido = true` vira `CONCLUIDO`; `consumido = false` vira `QUERO_CONSUMIR`. O legado não fornece informação para inferir `EM_ANDAMENTO` ou `ABANDONADO`.
+3. `dataConsumido` vira `dataConclusao` somente para o status `CONCLUIDO`; nos demais casos a data fica nula.
+4. Temporadas legadas com `avaliacao == 0` não geram `AvaliacaoTemporada` no domínio novo. A conversão não altera as temporadas nem o JSON legado.
+5. Cada temporada avaliada gera uma `AvaliacaoTemporada` com UUID novo e nota `BigDecimal` em escala 1, seguindo a regra 1.
+6. Registros convertidos ficam sem `usuarioId`, exclusivamente no fluxo de conversão legado.
+7. `Registro.legadoSemDono(...)` é uma factory pública com escopo de finalidade restrita. Java trata `domain.legacy` e `domain` como pacotes distintos, então acesso package-private impediria o conversor de chamá-la. O construtor público de `Registro` continua exigindo proprietário; não há operação para atribuir dono nesta etapa.
+8. O conversor recebe um `Supplier<UUID>` para gerar IDs de obras, registros e avaliações por temporada; testes usam IDs determinísticos.
+9. Idempotência de seed não faz parte da conversão e fica para B05.
+
+Entradas nulas, títulos vazios e avaliações fora de `0–5` são rejeitados com `IllegalArgumentException` em português. Séries não geram `Obra`/`Registro` neste conversor; sua conversão cobre as avaliações por temporada do domínio novo.
 
 Não alterar `midias_app_data.json` de forma destrutiva. A implementação atual usa arquivo temporário e movimento atômico em `FileUtil`, quando suportado pelo sistema de arquivos.
 

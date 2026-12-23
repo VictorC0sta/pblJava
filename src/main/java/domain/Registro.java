@@ -9,7 +9,7 @@ import java.util.UUID;
 
 /**
  * Estado privado de uma pessoa sobre uma obra, com datas controladas por Clock.
- * O terminal legado não cria registros desta classe e permanece sem usuarioId.
+ * Registros do fluxo de conversão legado podem permanecer sem usuarioId.
  */
 public final class Registro {
     private static final BigDecimal NOTA_MINIMA = new BigDecimal("0.5");
@@ -47,13 +47,44 @@ public final class Registro {
             BigDecimal nota,
             String resenha,
             Clock clock) {
+        this(id, obraId, usuarioId, status, nota, resenha, clock,
+                null, false, true);
+    }
+
+    /**
+     * Cria um registro legado sem proprietário. O acesso público é necessário porque
+     * o conversor fica em {@code domain.legacy}, que é um pacote distinto em Java.
+     */
+    public static Registro legadoSemDono(
+            UUID id,
+            UUID obraId,
+            StatusRegistro status,
+            BigDecimal nota,
+            String resenha,
+            LocalDate dataConclusao,
+            Clock clock) {
+        return new Registro(id, obraId, null, status, nota, resenha, clock,
+                dataConclusao, true, false);
+    }
+
+    private Registro(
+            UUID id,
+            UUID obraId,
+            UUID usuarioId,
+            StatusRegistro status,
+            BigDecimal nota,
+            String resenha,
+            Clock clock,
+            LocalDate dataConclusao,
+            boolean permiteSemDono,
+            boolean usarDataAtual) {
         if (id == null) {
             throw new IllegalArgumentException("O identificador UUID do registro é obrigatório.");
         }
         if (obraId == null) {
             throw new IllegalArgumentException("O identificador UUID da obra é obrigatório.");
         }
-        if (usuarioId == null) {
+        if (usuarioId == null && !permiteSemDono) {
             throw new IllegalArgumentException("O identificador do usuário é obrigatório.");
         }
         if (status == null) {
@@ -71,7 +102,7 @@ public final class Registro {
         this.dataCriacao = LocalDateTime.now(clock);
         this.dataAtualizacao = dataCriacao;
         this.dataConclusao = status == StatusRegistro.CONCLUIDO
-                ? LocalDate.now(clock)
+                ? (usarDataAtual ? LocalDate.now(clock) : dataConclusao)
                 : null;
         this.usuarioId = usuarioId;
     }
