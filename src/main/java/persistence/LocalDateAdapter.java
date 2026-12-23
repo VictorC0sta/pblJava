@@ -1,5 +1,6 @@
 package persistence;
 
+import com.google.gson.JsonParseException;
 import com.google.gson.TypeAdapter;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonToken;
@@ -46,8 +47,8 @@ public class LocalDateAdapter extends TypeAdapter<LocalDate> {
      * Lê uma string JSON e a converte de volta para um objeto LocalDate.
      *
      * @param in O stream de leitura JSON.
-     * @return O objeto LocalDate desserializado, ou null se o valor JSON for nulo
-     *         ou se a string não puder ser parseada para uma data válida.
+     * @return O objeto LocalDate desserializado ou null se o valor JSON for nulo ou vazio.
+     * @throws JsonParseException Se a string não representar uma data válida.
      * @throws IOException Se ocorrer um erro de IO durante a leitura.
      */
     @Override
@@ -67,11 +68,9 @@ public class LocalDateAdapter extends TypeAdapter<LocalDate> {
                 // Tenta parsear a string para um LocalDate usando o FORMATTER.
                 return LocalDate.parse(dateString, FORMATTER);
             } catch (DateTimeParseException e) {
-                // Se ocorrer um erro ao parsear (formato inválido), loga o erro e retorna null.
-                // Em uma aplicação real, pode ser preferível lançar uma exceção mais específica
-                // ou ter uma estratégia de tratamento de erro mais robusta.
-                System.err.println("LocalDateAdapter: Erro ao parsear data da string JSON '" + dateString + "'. Formato esperado: YYYY-MM-DD. Erro: " + e.getMessage());
-                return null;
+                throw new JsonParseException(
+                        "Data inválida no JSON: '" + dateString + "'. Formato esperado: YYYY-MM-DD.",
+                        e);
             }
         }
     }

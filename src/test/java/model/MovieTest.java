@@ -1,6 +1,9 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.*;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -154,5 +157,23 @@ public class MovieTest {
     void testExibirDetalhes() {
         assertDoesNotThrow(() -> filme.exibirDetalhes(),
                 "exibirDetalhes() deveria executar sem lançar exceções");
+    }
+
+    @Test
+    void testExibirDetalhesComElencoNulo() {
+        filme.setElenco(null);
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        // caracterização: comportamento anterior lançava NullPointerException.
+        try {
+            System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
+            assertDoesNotThrow(filme::exibirDetalhes);
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        assertTrue(output.toString(StandardCharsets.UTF_8).lines()
+                .anyMatch(line -> line.equals("Elenco: indisponível")));
     }
 }

@@ -121,7 +121,11 @@ class MediaRepositoryCharacterizationTest {
         Path invalidDateFile = temporaryDirectory.resolve("data-invalida.json");
         Files.writeString(invalidDateFile, invalidDateJson);
 
-        List<Media> loaded = new MediaRepositoryGson(invalidDateFile.toString()).carregar();
-        assertNull(((Book) loaded.getFirst()).getDataConsumido());
+        // caracterização: comportamento anterior carregava a data inválida como null.
+        IllegalStateException exception = assertThrows(IllegalStateException.class,
+                () -> new MediaRepositoryGson(invalidDateFile.toString()).carregar());
+        assertTrue(exception.getMessage().contains(invalidDateFile.toString()));
+        assertTrue(exception.getMessage().contains("arquivo original foi preservado"));
+        assertEquals(invalidDateJson, Files.readString(invalidDateFile));
     }
 }
