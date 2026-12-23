@@ -94,7 +94,7 @@ public class Serie extends Midia {
         System.out.println("Elenco: " + String.join(", ", elenco));
         System.out.println("Título Original: " + tituloOriginal);
         System.out.println("Onde Assistir: " + ondeAssistir);
-        System.out.println("Avaliação Média: " + calcularAvaliacaoMedia() + " estrelas");
+        System.out.println("Nota Média: " + calcularAvaliacaoMedia() + " estrelas");
         System.out.println("Temporadas:");
 
         for (Temporada temporada : temporadas) {
@@ -102,7 +102,7 @@ public class Serie extends Midia {
             System.out.println("    Ano: " + temporada.getAno());
             System.out.println("    Episódios: " + temporada.getQuantidadeEpisodios());
             if (temporada.getAvaliacao() > 0) {
-                System.out.println("    Avaliação: " + temporada.getAvaliacao() + " estrelas");
+                System.out.println("    Nota: " + temporada.getAvaliacao() + " estrelas");
                 System.out.println("    Review: " + temporada.getReview());
             }
         }

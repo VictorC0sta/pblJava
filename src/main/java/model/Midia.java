@@ -28,7 +28,7 @@ public abstract class Midia {
     // Método para avaliação completa
     public void avaliar(int avaliacao, String review) {
         if (avaliacao < 1 || avaliacao > 5) {
-            throw new IllegalArgumentException("Avaliação deve ser entre 1 e 5");
+            throw new IllegalArgumentException("Nota deve ser entre 1 e 5");
         }
         this.consumido = true;
         this.avaliacao = avaliacao;

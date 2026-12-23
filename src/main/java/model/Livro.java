@@ -154,7 +154,7 @@ public class Livro extends Midia {
 
         // Detalhes de avaliação se consumido
         if (isConsumido()) {
-            System.out.println("Avaliação: " + getAvaliacao() + " estrelas");
+            System.out.println("Nota: " + getAvaliacao() + " estrelas");
             System.out.println("Review: " + getReview());
             System.out.println("Data de Leitura: " + getDataConsumido());
         }

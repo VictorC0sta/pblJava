@@ -1,6 +1,6 @@
 # Diário Cultural Brasileiro
 
-Projeto acadêmico em evolução: a aplicação existente é um programa Java de terminal para cadastrar e consultar livros, filmes e séries. O produto web descrito nos documentos ainda é uma proposta; API REST, PostgreSQL e frontend React + Tailwind CSS não estão implementados neste repositório.
+Projeto acadêmico em evolução: a aplicação entregue é um programa Java de terminal para cadastrar e consultar livros, filmes e séries, acompanhado por um domínio novo em `src/main/java/domain/` que ainda não está integrado ao terminal. O produto web descrito nos documentos ainda é uma proposta; API REST, PostgreSQL, frontend React + Tailwind CSS e autenticação ainda não existem.
 
 “Diário Cultural Brasileiro” é um nome de trabalho; o nome definitivo do produto ainda não foi escolhido.
 
@@ -18,11 +18,17 @@ Requer JDK 21. A partir da raiz do repositório:
 
 ```powershell
 .\mvnw.cmd -B test
-.\mvnw.cmd -B package
-.\mvnw.cmd -B exec:java "-Dexec.mainClass=Main"
+.\mvnw.cmd -B -q compile
 ```
 
-O aplicativo de terminal lê/grava dados localmente no diretório de execução. Faça cópia de segurança dos dados locais antes de qualquer migração ou limpeza.
+Linux/macOS:
+
+```sh
+./mvnw -B test
+./mvnw -B -q compile
+```
+
+O aplicativo de terminal lê/grava dados localmente no diretório de execução. Faça cópia de segurança dos dados locais antes de qualquer migração ou limpeza. O domínio novo ainda não fornece API, persistência PostgreSQL, interface web ou autenticação.
 
 ## Documentação do produto planejado
 

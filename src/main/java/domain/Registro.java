@@ -5,18 +5,20 @@ import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 /**
  * Estado privado de uma pessoa sobre uma obra, com datas controladas por Clock.
+ * O terminal legado não cria registros desta classe e permanece sem usuarioId.
  */
 public final class Registro {
     private static final BigDecimal NOTA_MINIMA = new BigDecimal("0.5");
     private static final BigDecimal NOTA_MAXIMA = new BigDecimal("5.0");
     private static final BigDecimal PASSO_NOTA = new BigDecimal("0.5");
 
-    private final String id;
-    private final String obraId;
-    private final String usuarioId;
+    private final UUID id;
+    private final UUID obraId;
+    private final UUID usuarioId;
     private final Clock clock;
     private StatusRegistro status;
     private BigDecimal nota;
@@ -28,9 +30,9 @@ public final class Registro {
     /**
      * Cria um registro e inicializa datas usando o relógio recebido.
      *
-     * @param id identificador do registro
-     * @param obraId identificador da obra existente
-     * @param usuarioId proprietário, nulo apenas para registros legados
+     * @param id identificador UUID do registro
+     * @param obraId identificador UUID da obra existente
+     * @param usuarioId UUID obrigatório do proprietário; ausência de usuário só existe nos modelos do terminal legado
      * @param status status inicial do registro
      * @param nota nota opcional entre 0,5 e 5 em passos de 0,5
      * @param resenha resenha opcional
@@ -38,17 +40,21 @@ public final class Registro {
      * @throws IllegalArgumentException quando os dados iniciais forem inválidos
      */
     public Registro(
-            String id,
-            String obraId,
-            String usuarioId,
+            UUID id,
+            UUID obraId,
+            UUID usuarioId,
             StatusRegistro status,
             BigDecimal nota,
             String resenha,
             Clock clock) {
-        this.id = exigirTexto(id, "O identificador do registro não pode estar vazio.");
-        this.obraId = exigirTexto(obraId, "O identificador da obra não pode estar vazio.");
-        if (usuarioId != null && usuarioId.isBlank()) {
-            throw new IllegalArgumentException("O identificador do usuário não pode estar vazio.");
+        if (id == null) {
+            throw new IllegalArgumentException("O identificador UUID do registro é obrigatório.");
+        }
+        if (obraId == null) {
+            throw new IllegalArgumentException("O identificador UUID da obra é obrigatório.");
+        }
+        if (usuarioId == null) {
+            throw new IllegalArgumentException("O identificador do usuário é obrigatório.");
         }
         if (status == null) {
             throw new IllegalArgumentException("O status do registro é obrigatório.");
@@ -56,6 +62,8 @@ public final class Registro {
         if (clock == null) {
             throw new IllegalArgumentException("O relógio é obrigatório.");
         }
+        this.id = id;
+        this.obraId = obraId;
         this.status = status;
         this.nota = validarNota(nota);
         this.resenha = normalizarResenha(resenha);
@@ -99,15 +107,15 @@ public final class Registro {
         dataAtualizacao = LocalDateTime.now(clock);
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
-    public String getObraId() {
+    public UUID getObraId() {
         return obraId;
     }
 
-    public String getUsuarioId() {
+    public UUID getUsuarioId() {
         return usuarioId;
     }
 
@@ -133,13 +141,6 @@ public final class Registro {
 
     public LocalDate getDataConclusao() {
         return dataConclusao;
-    }
-
-    private static String exigirTexto(String valor, String mensagem) {
-        if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException(mensagem);
-        }
-        return valor;
     }
 
     private static BigDecimal validarNota(BigDecimal valor) {

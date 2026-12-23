@@ -42,6 +42,8 @@ No formato atual, `Midia` reúne o estado pessoal legado:
 
 O arquivo não possui usuário proprietário. Séries mantêm temporadas no legado, com avaliação e resenha por temporada.
 
+O domínio novo (`domain.Registro`) exige UUID de usuário para criar ou alterar um registro. O terminal legado continua operando localmente sem `usuarioId`; essa ausência pertence somente ao modo legado e não deve ser tratada como autorização para escrita no domínio novo. Não há adaptador entre `model.Serie`/`model.Temporada` e as classes novas neste passo. Se um adaptador for criado depois, uma avaliação inteira legada de 1 a 5 pode ser convertida diretamente para `BigDecimal` (por exemplo, `4` para `4.0`), sem perda do valor; notas fracionárias por temporada não existem no JSON legado.
+
 Não alterar `midias_app_data.json` de forma destrutiva. A implementação atual usa arquivo temporário e movimento atômico em `FileUtil`, quando suportado pelo sistema de arquivos.
 
 ## Comportamentos caracterizados

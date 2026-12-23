@@ -172,7 +172,7 @@ public class Filme extends Midia {
         // Informações sobre consumo/avaliação
         System.out.println("Assistido: " + isConsumido());
         if (isConsumido()) {
-            System.out.println("Avaliação: " + getAvaliacao() + " estrelas");
+            System.out.println("Nota: " + getAvaliacao() + " estrelas");
             System.out.println("Review: " + getReview());
             System.out.println("Data de Visualização: " + getDataConsumido());
         }

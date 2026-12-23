@@ -17,14 +17,14 @@ Uma aplicação web responsiva para consultar obras brasileiras e manter um diá
 | Contas | Cadastro e autenticação por e-mail/senha ou Google. Cada conta tem acesso somente aos próprios registros; sem abertura do MVP para usuários externos |
 | Diário | Um registro por usuário e obra; status, nota opcional, resenha opcional e datas de criação, atualização e conclusão atual |
 | Categorias | Curtas e documentários são catalogados como filmes; quadrinhos, como livros |
-| Séries | A série é uma única obra para busca, status e avaliação; sem diário de temporadas |
+| Séries | Uma série tem uma única obra para busca e status; a nota é registrada por temporada e a nota da série é a média das temporadas avaliadas |
 | Perfil | Visão privada e contagens simples de registros concluídos, com totais por tipo |
 | Interface | Português, responsiva, React + Tailwind CSS |
 | Serviço e dados | Java, API REST e PostgreSQL; migrações versionadas propostas |
 
 ## Não incluído
 
-Funcionalidades sociais ou públicas; cadastro de usuários externos e colaboração de curadores externos; catálogo enviado por usuários/moderação; listas e recomendações; temporadas; releituras/reassistidas; importação automática por API; aplicativos nativos; comércio ou reprodução de conteúdo. A exclusão de conta e retenção de dados têm de ser definidas antes de aceitar usuários reais, mas o fluxo e seus requisitos legais não estão especificados aqui.
+Funcionalidades sociais ou públicas; cadastro de usuários externos e colaboração de curadores externos; catálogo enviado por usuários/moderação; listas e recomendações; status ou resenha por temporada; releituras/reassistidas; importação automática por API; aplicativos nativos; comércio ou reprodução de conteúdo. A exclusão de conta e retenção de dados têm de ser definidas antes de aceitar usuários reais, mas o fluxo e seus requisitos legais não estão especificados aqui.
 
 ## Regras de negócio propostas
 
@@ -32,9 +32,10 @@ Funcionalidades sociais ou públicas; cadastro de usuários externos e colabora�
 2. Uma ficha de obra é compartilhada pelo catálogo; status, nota, resenha e datas pertencem ao registro privado da conta.
 3. Uma conta mantém no máximo um registro ativo por obra. Releituras e reassistidas como eventos independentes ficam adiadas.
 4. Status disponíveis: `Quero consumir`, `Em andamento`, `Concluído` e `Abandonado`. Alterar o status não exige nota nem resenha. Ao marcar como concluído, registrar a data atual; ao sair desse status, limpar a data de conclusão atual. O MVP não mantém histórico de transições.
-5. Nota e resenha são opcionais; a escala proposta vai de 0,5 a 5, em passos de 0,5. Podem ser preenchidas independentemente do status.
+5. Nota e resenha são opcionais; a nota vai de 0,5 a 5, em passos de 0,5, e pode ser preenchida independentemente do status. Para séries, a nota é registrada por temporada; a nota da série é a média das temporadas avaliadas, arredondada para uma casa decimal com `HALF_UP`. Temporadas sem nota não entram na média; sem temporadas avaliadas, a média não existe.
 6. A consulta ao catálogo não revela se outra pessoa possui ou avaliou a obra.
 7. Não há painel de curadoria/admin no escopo. A carga inicial e as correções de catálogo são operadas fora da interface do MVP, com processo a definir.
+8. Visitantes podem consultar o catálogo e as fichas (US01/US02). Qualquer escrita no diário exige conta autenticada; não há persistência de dados de visitante no servidor.
 
 ## Histórias e critérios de aceite
 
@@ -47,6 +48,7 @@ Funcionalidades sociais ou públicas; cadastro de usuários externos e colabora�
 - A busca ignora diferenças entre maiúsculas e minúsculas.
 - Um resultado vazio é exibido como estado vazio compreensível; não é tratado como erro.
 - O catálogo não inclui automaticamente obras fora dos critérios de elegibilidade aprovados.
+- A consulta está disponível sem conta e não cria nem persiste dados pessoais do visitante.
 
 ### US02 — Consultar uma ficha
 
@@ -55,6 +57,7 @@ Funcionalidades sociais ou públicas; cadastro de usuários externos e colabora�
 - A ficha mostra título, tipo, ano e gênero, além dos metadados específicos disponíveis para o tipo.
 - Campos ausentes são omitidos ou identificados como indisponíveis, nunca inventados.
 - A ficha não exibe dados de diário, nota ou resenha de usuários.
+- Visitantes podem consultar a ficha; qualquer registro ou outra escrita exige uma conta autenticada.
 
 ### US03 — Criar e acessar minha conta
 
@@ -73,6 +76,7 @@ Funcionalidades sociais ou públicas; cadastro de usuários externos e colabora�
 - Posso criar um registro para uma obra existente com um dos quatro status definidos.
 - Posso alterar o status sem fornecer nota ou resenha.
 - Não posso criar um segundo registro ativo para a mesma obra na minha conta; a interface oferece abrir/editar o registro existente.
+- Uma série tem um único status no registro; não há status separado por temporada.
 - Um registro não pode ser criado para uma obra inexistente no catálogo.
 - O sistema registra a data de criação e atualização; ao marcar `Concluído`, define a data de conclusão atual e, se o status mudar, limpa essa data. Não há histórico de status no MVP.
 
@@ -82,6 +86,7 @@ Funcionalidades sociais ou públicas; cadastro de usuários externos e colabora�
 
 - Posso salvar só o status, só a nota, só a resenha, ambos ou nenhum dos dois; nota e resenha são independentes do status.
 - Notas aceitas estão entre 0,5 e 5 e avançam em incrementos de 0,5; entradas fora da escala são rejeitadas com explicação.
+- Para séries, posso registrar uma nota independente por temporada; a nota geral é a média das temporadas avaliadas, com uma casa decimal e arredondamento `HALF_UP`. Temporadas sem nota são ignoradas e, sem temporadas avaliadas, não há média.
 - A nota e a resenha ficam privadas e associadas ao meu registro.
 - Posso editar ou remover minha nota e resenha sem alterar a ficha do catálogo.
 - Não há média comunitária ou exposição pública da resenha.
@@ -102,6 +107,7 @@ Funcionalidades sociais ou públicas; cadastro de usuários externos e colabora�
 
 - O perfil mostra totais de obras concluídas e totais por tipo.
 - A contagem considera somente meus registros e os status definidos pela regra do produto.
+- Uma série conta como uma obra por tipo e tem um único status; notas por temporada não criam registros ou contagens separados.
 - Uma conta sem registros vê valores zero e um estado vazio, sem erro.
 - Filtros avançados por período, gênero ou nota não fazem parte deste MVP.
 

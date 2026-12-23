@@ -1,11 +1,12 @@
 package domain;
 
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Obra informativa do catálogo, sem estado pessoal de consumo ou avaliação.
  *
- * @param id identificador fornecido pelo catálogo
+ * @param id identificador UUID da obra no catálogo
  * @param tipo categoria da obra
  * @param titulo título de exibição
  * @param genero gênero principal
@@ -22,7 +23,7 @@ import java.util.List;
  * @param anoEncerramento ano de encerramento de série, se conhecido
  */
 public record Obra(
-        String id,
+        UUID id,
         TipoObra tipo,
         String titulo,
         String genero,
@@ -44,8 +45,8 @@ public record Obra(
      * @throws IllegalArgumentException se id, tipo ou título forem inválidos
      */
     public Obra {
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("O identificador da obra não pode estar vazio.");
+        if (id == null) {
+            throw new IllegalArgumentException("O identificador UUID da obra é obrigatório.");
         }
         if (tipo == null) {
             throw new IllegalArgumentException("O tipo da obra é obrigatório.");

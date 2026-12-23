@@ -2,6 +2,9 @@ package controller;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Scanner;
 
@@ -31,5 +34,23 @@ class InputHelperCharacterizationTest {
 
         InputHelper assessmentHelper = new InputHelper(new Scanner("0\n6\n4\n"));
         assertEquals(4, assessmentHelper.lerAvaliacao());
+    }
+
+    @Test
+    void ratingPromptsCallTheValueNota() {
+        InputHelper helper = new InputHelper(new Scanner("\n6\n4\n"));
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
+        try {
+            assertEquals(4, helper.lerAvaliacao());
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String text = output.toString(StandardCharsets.UTF_8);
+        assertTrue(text.contains("Nota não pode ser vazia."));
+        assertTrue(text.contains("Nota deve ser entre 1 e 5."));
+        assertFalse(text.contains("Avaliação"));
     }
 }
