@@ -87,7 +87,7 @@ O escopo e os critérios verificáveis estão detalhados em [MVP.md](MVP.md). De
 
 | Camada | Estado observado | Alvo do planejamento |
 | --- | --- | --- |
-| Backend | Java 21, Maven, menus de terminal, modelos `Midia`/`Livro`/`Filme`/`Serie` e repositório Gson/JSON | Java com Spring Boot e API REST; separar `Obra` de `Registro` por usuário |
+| Backend | Java 21, Maven, menus de terminal, modelos `Media`/`Book`/`Movie`/`Series` e repositório Gson/JSON | Java com Spring Boot e API REST; separar `Work` de `UserRecord` por usuário |
 | Persistência | Arquivo JSON local | PostgreSQL, esquema versionado por migrações (Flyway é a opção sugerida) |
 | Frontend | Não existe aplicação web no repositório | React + Tailwind CSS, consumindo a API |
 | Verificação | Testes JUnit 5 e workflow GitHub Actions que executa `mvn test` | Estender a CI para backend/API, banco e frontend à medida que cada camada for introduzida |
@@ -97,9 +97,9 @@ A escolha de Spring Boot e Flyway é uma recomendação de implementação compa
 
 ### Implicações do estado atual
 
-O ponto de entrada abre menus de terminal; `Midia` reúne dados da obra com status, nota, resenha e data de consumo, enquanto `Serie` também contém temporadas e avaliações por temporada. O repositório persiste os modelos em JSON. Não há usuário ou proprietário de registro no domínio atual.
+O ponto de entrada abre menus de terminal; `Media` reúne dados da obra com status, nota, resenha e data de consumo, enquanto `Series` também contém temporadas e avaliações por temporada. O repositório persiste os modelos em JSON. Não há usuário ou proprietário de registro no domínio atual.
 
-Para suportar várias contas privadas, a evolução deve separar ficha de catálogo (`Obra`) de estado pessoal (`Registro`), com vínculo explícito entre registro e usuário. A aplicação antiga e os testes existentes são referência para o comportamento que se pretende preservar. Foi confirmado que não há dados reais a migrar; as notas por temporada pertencem ao diário pessoal, enquanto o modelo de temporadas legado permanece sem alteração.
+Para suportar várias contas privadas, a evolução deve separar ficha de catálogo (`Work`) de estado pessoal (`UserRecord`), com vínculo explícito entre registro e usuário. A aplicação antiga e os testes existentes são referência para o comportamento que se pretende preservar. Foi confirmado que não há dados reais a migrar; as notas por temporada pertencem ao diário pessoal, enquanto o modelo de temporadas legado permanece sem alteração.
 
 ## 11. Riscos e respostas
 

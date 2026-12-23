@@ -4,9 +4,9 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import controller.MidiaController;
-import model.Livro;
-import model.Midia;
+import controller.MediaController;
+import model.Book;
+import model.Media;
 import com.google.gson.GsonBuilder;
 
 import java.io.ByteArrayOutputStream;
@@ -72,7 +72,7 @@ class FileUtilTest {
         Path jsonFile = diretorioTemporario.resolve("midias.json");
         String corruptedJson = "{ JSON inválido";
         Files.writeString(jsonFile, corruptedJson);
-        MidiaRepositoryGson repository = new MidiaRepositoryGson(jsonFile.toString());
+        MediaRepositoryGson repository = new MediaRepositoryGson(jsonFile.toString());
 
         assertThrows(IllegalStateException.class, repository::carregar,
                 "JSON corrompido deve gerar erro explícito.");
@@ -85,20 +85,20 @@ class FileUtilTest {
     void cadastrarLivro_whenPersistenceFails_doesNotReportSuccess() {
         Repository failingRepository = new Repository() {
             @Override
-            public void salvar(List<Midia> midias) {
+            public void salvar(List<Media> midias) {
                 throw new IllegalStateException("falha simulada");
             }
 
             @Override
-            public List<Midia> carregar() {
+            public List<Media> carregar() {
                 return new ArrayList<>();
             }
         };
-        MidiaController controller = new MidiaController(failingRepository);
-        Livro livro = new GsonBuilder()
+        MediaController controller = new MediaController(failingRepository);
+        Book livro = new GsonBuilder()
                 .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
                 .create()
-                .fromJson("{}", Livro.class);
+                .fromJson("{}", Book.class);
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         ByteArrayOutputStream error = new ByteArrayOutputStream();
         PrintStream originalOut = System.out;

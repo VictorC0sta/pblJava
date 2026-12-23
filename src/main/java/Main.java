@@ -1,4 +1,4 @@
-import view.MenuPrincipal;
+import view.MainMenu;
 
 /**
  * Classe principal que inicia a aplicação.
@@ -21,13 +21,13 @@ public class Main {
     /**
      * Método principal que inicia a aplicação.
      * <p>
-     * Cria uma instância do MenuPrincipal e inicia a exibição do menu.
+     * Cria uma instância do MainMenu e inicia a exibição do menu.
      * </p>
      *
      * @param args Argumentos de linha de comando (não utilizados nesta aplicação)
      */
     public static void main(String[] args) {
         // Cria e exibe o menu principal da aplicação
-        (new MenuPrincipal()).exibir();
+        (new MainMenu()).exibir();
     }
 }
