@@ -146,3 +146,25 @@ As alterações desta revisão permanecem no working tree e não foram staged ou
 - Os nomes das classes e arquivos em `src/main/java` foram traduzidos para inglês, assim como o pacote `domain.repository`. As referências em testes e documentação foram atualizadas; nomes de métodos, campos JSON e mensagens de terminal foram preservados.
 - `Main.java` teve somente a referência ao menu atualizada para `MainMenu`; não houve alteração no fluxo de inicialização.
 - Após a renomeação, os **110 testes** passaram e `.\mvnw.cmd -B -q compile` compilou o projeto.
+
+## Passo 5 — robustez de elenco e datas
+
+- Branch usada: `chore/passo-4-conversao-legado`.
+- Antes do Passo 5: **110 testes** passaram. Os testes de caracterização do comportamento anterior foram executados antes de alterar produção: **113 testes**, sem falhas ou erros. Depois das correções: **113 testes**, sem falhas ou erros; `.\mvnw.cmd -B -q compile` também passou.
+- `Series.exibirDetalhes()` e `Movie.exibirDetalhes()` exibem `Elenco: indisponível` para elenco nulo. O elenco vazio continua exibindo `Elenco: `; o formato do JSON e os textos dos fluxos principais do terminal não mudam.
+- Data não vazia inválida em JSON agora lança `JsonParseException`, com o valor e o formato esperado `YYYY-MM-DD`, em vez de retornar `null` e apagar silenciosamente `dataConsumido`. `MediaRepositoryGson` mantém seu tratamento existente: lança `IllegalStateException` com a indicação do arquivo original preservado. Testes confirmam que o arquivo inválido não é sobrescrito. Não há dados reais a migrar; o impacto de compatibilidade é aceito. Valores JSON nulos/vazios continuam retornando `null`.
+- Foram adicionados testes para elenco nulo em série/filme e para elenco vazio em série; os testes de adapter e repositório foram atualizados para as exceções novas, sem remover os casos.
+- Pendências: revisar a exposição pública da factory `UserRecord.legacyWithoutOwner(...)` (necessária entre pacotes distintos, mas de finalidade restrita); definir a associação de registros legados sem proprietário a contas; o tratamento de data inválida foi resolvido neste passo.
+- `Filme`/`Movie` tinha a mesma chamada a `String.join` sem proteção para elenco nulo e recebeu a mesma correção; não houve alterações no domínio novo, controladores, menus, `Main.java`, `backend/`, workflow de backend ou `.idea/`.
+
+## Passo 6 — CI e README
+
+- Branch usada: `chore/passo-5-conversao-legado`.
+- Antes das edições: **113 testes**, sem falhas ou erros. Depois das edições: **113 testes**, sem falhas ou erros; `.\mvnw.cmd -B -q compile` também passou. Revisão em 2026-12-23.
+- `README.md` descreve o terminal legado, o domínio novo em `src/main/java/domain/`, o conversor em `src/main/java/domain/legacy/`, os comandos de teste Windows/Linux, a contagem atual e as partes ainda não implementadas.
+- `.github/workflows/backend-ci.yml` foi verificado, sem alteração neste passo. A etapa `mvn -B -q test` é executada na raiz do checkout, onde está o `pom.xml`, e inclui a suíte nova. O workflow também executa `mvn -B -f backend/pom.xml test`; essa etapa depende da frente B02 e não deve ser incluída junto com este passo sem revisão própria. Nenhum banco, Docker ou etapa de deploy foi adicionado.
+- Pendências abertas:
+  - revisar a visibilidade pública de `UserRecord.legacyWithoutOwner(...)`;
+  - decidir, como produto, a associação de registros legados a contas;
+  - decidir em etapa própria se as classes legadas de domínio serão renomeadas definitivamente.
+- Arquivos alterados neste passo: `README.md` e `docs/REVISAO_PREPARACAO.md`. O workflow foi apenas lido; alterações pré-existentes no working tree foram preservadas.

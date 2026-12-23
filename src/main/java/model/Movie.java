@@ -165,7 +165,7 @@ public class Movie extends Media {
         System.out.println("Duração: " + duracao + " minutos");
         System.out.println("Direção: " + direcao);
         System.out.println("Roteiro: " + roteiro);
-        System.out.println("Elenco: " + String.join(", ", elenco));
+        System.out.println("Elenco: " + (elenco == null ? "indisponível" : String.join(", ", elenco)));
         System.out.println("Título Original: " + tituloOriginal);
         System.out.println("Onde Assistir: " + ondeAssistir);
 

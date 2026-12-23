@@ -91,7 +91,7 @@ public class Series extends Media {
         System.out.println("Gênero: " + getGenero());
         System.out.println("Ano de Lançamento: " + getAno());
         System.out.println("Ano de Encerramento: " + anoEncerramento);
-        System.out.println("Elenco: " + String.join(", ", elenco));
+        System.out.println("Elenco: " + (elenco == null ? "indisponível" : String.join(", ", elenco)));
         System.out.println("Título Original: " + tituloOriginal);
         System.out.println("Onde Assistir: " + ondeAssistir);
         System.out.println("Nota Média: " + calcularAvaliacaoMedia() + " estrelas");

@@ -33,6 +33,9 @@ Os dados locais são lidos e gravados no diretório de execução. O arquivo pad
 - `series`: objetos `Series`.
 
 `AllMediaContainer` combina as três listas na carga. `LocalDateAdapter` usa o formato ISO `YYYY-MM-DD` para `LocalDate`.
+Valores `null` ou vazios para a data continuam sendo lidos como `null`; uma data não vazia inválida agora lança `JsonParseException`, em vez de ser silenciosamente convertida em `null`. `MediaRepositoryGson` propaga o erro como `IllegalStateException`, identifica o arquivo e preserva seu conteúdo original. O formato do JSON não muda. Não há dados reais a migrar, então esse impacto de compatibilidade é aceito.
+
+Nos detalhes de filmes e séries, um elenco `null` é exibido como `Elenco: indisponível`. Um elenco vazio continua sendo exibido como `Elenco: `, sem nomes.
 
 No formato atual, `Media` reúne o estado pessoal legado:
 
@@ -53,7 +56,7 @@ O arquivo não possui usuário proprietário. Séries mantêm temporadas no lega
 4. Temporadas legadas com `avaliacao == 0` não geram `SeasonRating` no domínio novo. A conversão não altera as temporadas nem o JSON legado.
 5. Cada temporada avaliada gera uma `SeasonRating` com UUID novo e nota `BigDecimal` em escala 1, seguindo a regra 1.
 6. Registros convertidos ficam sem `usuarioId`, exclusivamente no fluxo de conversão legado.
-7. `UserRecord.legadoSemDono(...)` é uma factory pública com escopo de finalidade restrita. Java trata `domain.legacy` e `domain` como pacotes distintos, então acesso package-private impediria o conversor de chamá-la. O construtor público de `UserRecord` continua exigindo proprietário; não há operação para atribuir dono nesta etapa.
+7. `UserRecord.legadoSemDono(...)` é uma factory pública com escopo de finalidade restrita. Java trata `domain.legacy` e `domain` como pacotes distintos, então acesso package-private impediria o conversor de chamá-la. O construtor público de `UserRecord` continua exigindo proprietário; não há operação para atribuir dono nesta etapa. As questões de visibilidade da factory e de associação dos registros a contas estão nas pendências abertas 1 e 2.
 8. O conversor recebe um `Supplier<UUID>` para gerar IDs de obras, registros e avaliações por temporada; testes usam IDs determinísticos.
 9. Idempotência de seed não faz parte da conversão e fica para B05.
 
@@ -76,3 +79,9 @@ Não alterar `midias_app_data.json` de forma destrutiva. A implementação atual
 - JSON corrompido gera erro e preserva o arquivo original.
 - `LocalDate` é gravado e lido no formato ISO no caminho de persistência válido.
 - Arquivo temporário evita sobrescrita parcial em operações bem-sucedidas.
+
+## Pendências abertas
+
+1. Visibilidade pública de `UserRecord.legacyWithoutOwner(...)`: a factory que cria registros sem proprietário é pública porque o conversor está em outro pacote. Dívida de encapsulamento; alternativa é mover o conversor para `domain`.
+2. Associação de registros legados sem proprietário a contas: decisão de produto ainda não tomada.
+3. Renomear de forma definitiva as classes legadas de domínio (`Movie`, `Series`, `Media`) em etapa própria, se desejado.

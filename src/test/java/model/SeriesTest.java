@@ -4,6 +4,9 @@ import controller.MediaController;
 import org.junit.jupiter.api.Test;
 import persistence.Repository;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -173,6 +176,43 @@ class SeriesTest {
         serie.adicionarTemporada(t1);
 
         assertDoesNotThrow(() -> serie.exibirDetalhes());
+    }
+
+    @Test
+    void testExibirDetalhesComElencoNulo() {
+        Series serie = new Series("Série Teste", "Gênero", 2020, 2023,
+                null, "Título Original", "Plataforma");
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        // caracterização: comportamento anterior lançava NullPointerException.
+        try {
+            System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
+            assertDoesNotThrow(serie::exibirDetalhes);
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        assertTrue(output.toString(StandardCharsets.UTF_8).lines()
+                .anyMatch(line -> line.equals("Elenco: indisponível")));
+    }
+
+    @Test
+    void testExibirDetalhesComElencoVazio() {
+        Series serie = new Series("Série Teste", "Gênero", 2020, 2023,
+                List.of(), "Título Original", "Plataforma");
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try {
+            System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
+            serie.exibirDetalhes();
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        assertTrue(output.toString(StandardCharsets.UTF_8).lines()
+                .anyMatch(line -> line.equals("Elenco: ")));
     }
 
     /**

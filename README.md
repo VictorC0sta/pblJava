@@ -1,6 +1,6 @@
 # Diário Cultural Brasileiro
 
-Projeto acadêmico em evolução: a aplicação entregue é um programa Java de terminal para cadastrar e consultar livros, filmes e séries, acompanhado por um domínio novo em `src/main/java/domain/` que ainda não está integrado ao terminal. O produto web descrito nos documentos ainda é uma proposta; API REST, PostgreSQL, frontend React + Tailwind CSS e autenticação ainda não existem.
+Projeto acadêmico em evolução. A aplicação entregue é um programa Java de terminal legado, acompanhado por um domínio novo em `src/main/java/domain/`, ainda não integrado ao terminal. O conversor de compatibilidade com o JSON legado está em `src/main/java/domain/legacy/`.
 
 “Diário Cultural Brasileiro” é um nome de trabalho; o nome definitivo do produto ainda não foi escolhido.
 
@@ -10,7 +10,7 @@ Projeto acadêmico em evolução: a aplicação entregue é um programa Java de 
 - Modelos de livro, filme, série e temporada, com menus de terminal.
 - Persistência local em JSON usando Gson.
 - Testes automatizados com JUnit 5.
-- GitHub Actions executa `mvn test` no backend.
+- A suíte atual contém 113 testes (revisão de 2026-12-23).
 
 ## Executar e testar a versão atual
 
@@ -28,7 +28,7 @@ Linux/macOS:
 ./mvnw -B -q compile
 ```
 
-O aplicativo de terminal lê/grava dados localmente no diretório de execução. Faça cópia de segurança dos dados locais antes de qualquer migração ou limpeza. O domínio novo ainda não fornece API, persistência PostgreSQL, interface web ou autenticação.
+Ainda não existem API REST, persistência PostgreSQL, frontend React, autenticação ou catálogo carregado. O produto web descrito nos documentos é planejamento, não funcionalidade entregue. O aplicativo de terminal lê e grava dados localmente no diretório de execução. Faça cópia de segurança dos dados locais antes de qualquer migração ou limpeza.
 
 ## Documentação do produto planejado
 
@@ -37,6 +37,12 @@ O aplicativo de terminal lê/grava dados localmente no diretório de execução.
 - [Backlog: prioridades, dependências e evolução](docs/BACKLOG.md)
 
 Os documentos são planejamento, não afirmação de que os itens já foram entregues. O alvo proposto é Java com API REST, PostgreSQL e React + Tailwind CSS; a implementação deve ocorrer incrementalmente e preservar os comportamentos validados da versão atual.
+
+## Pendências abertas
+
+1. Visibilidade pública de `UserRecord.legacyWithoutOwner(...)`: a factory que cria registros sem proprietário é pública porque o conversor está em outro pacote. Dívida de encapsulamento; alternativa é mover o conversor para `domain`.
+2. Associação de registros legados sem proprietário a contas: decisão de produto ainda não tomada.
+3. Renomear de forma definitiva as classes legadas de domínio (`Movie`, `Series`, `Media`) em etapa própria, se desejado.
 
 ## Autor
 
