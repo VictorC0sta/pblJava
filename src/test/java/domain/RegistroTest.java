@@ -124,6 +124,28 @@ class RegistroTest {
     }
 
     @Test
+    void legacyFactoryCreatesRecordWithoutOwnerAndUsesProvidedCompletionDate() {
+        LocalDate dataConclusao = LocalDate.of(2024, 2, 29);
+        Registro registro = Registro.legadoSemDono(
+                UUID.randomUUID(), UUID.randomUUID(), StatusRegistro.CONCLUIDO,
+                new BigDecimal("4.0"), null, dataConclusao,
+                Clock.fixed(PRIMEIRO_INSTANTE, ZoneOffset.UTC));
+
+        assertNull(registro.getUsuarioId());
+        assertEquals(dataConclusao, registro.getDataConclusao());
+        assertEquals(new BigDecimal("4.0"), registro.getNota());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"0.0", "5.5", "1.25"})
+    void legacyFactoryUsesExistingNoteValidation(String notaInvalida) {
+        assertThrows(IllegalArgumentException.class,
+                () -> Registro.legadoSemDono(UUID.randomUUID(), UUID.randomUUID(),
+                        StatusRegistro.QUERO_CONSUMIR, new BigDecimal(notaInvalida), null, null,
+                        Clock.fixed(PRIMEIRO_INSTANTE, ZoneOffset.UTC)));
+    }
+
+    @Test
     void requiresUuidForRecordAndWorkIdentifiers() {
         Clock clock = Clock.fixed(PRIMEIRO_INSTANTE, ZoneOffset.UTC);
 

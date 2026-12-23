@@ -38,7 +38,7 @@ Nenhum arquivo foi removido. As mudanças pré-existentes em `Main.java` e `.git
 - [x] Datas de conclusão são definidas ao concluir e removidas ao sair de concluído.
 - [x] Falhas de validação não alteram estado nem `dataAtualizacao`.
 - [x] Os testes Maven passam após o Passo 2: 80 testes, 0 falhas.
-- [ ] Adaptador entre `Midia` e `Obra`/`Registro` (Passo 3).
+- [x] Conversão entre modelos legados e domínio novo (Passo 3).
 - [ ] Interfaces de repositório do domínio e isolamento do estado de entrada (Passo 4).
 - [ ] Demais ajustes de inconsistências, README e revisão da CI (Passos 5–6).
 
@@ -96,6 +96,14 @@ REST, Spring Boot, PostgreSQL, autenticação e frontend React não foram implem
 - Visitantes tinham leitura descrita, mas a regra de escrita não estava explícita. MVP e PRD agora garantem consulta de catálogo/ficha sem conta, exigem autenticação para qualquer escrita e proíbem persistir dados de visitantes.
 - Uma passagem nas implicações do estado atual do PRD também foi ajustada para não contradizer a inclusão de notas por temporada. As notas legadas continuam sem alteração e não foram mapeadas nesta etapa.
 - As trocas no terminal afetam somente textos exibidos: prompts de entrada, mensagens de validação e rótulos de notas/médias. Identificadores Java e campos JSON permanecem inalterados.
+
+## Passo 3 — conversão do legado para o domínio novo
+
+- Antes: 93 testes passaram.
+- Depois: a suíte do Passo 3 passou com **110 testes**, sem falhas ou erros.
+- `ConversorLegado` converte livros e filmes para `Obra`/`Registro` e avaliações de temporadas para `domain.Serie`; a fixture legada verifica as contagens e os testes confirmam que a entrada não é modificada.
+- `Registro.legadoSemDono(...)` é público porque o conversor está no subpacote `domain.legacy`, que não pode acessar membros package-private de `domain`. O construtor público mantém a exigência de `usuarioId`; o factory reutiliza as mesmas validações de status e nota.
+- Arquivos do terminal, persistência Gson, menus e JSON não foram alterados.
 
 ### Fora do escopo e working tree preexistente
 
