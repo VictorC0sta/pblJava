@@ -22,7 +22,7 @@ O teste do Passo 1 carrega a fixture sintética de JSON, valida Livro, Filme, S�
 - `docs/LEGACY.md`: documenta comandos, formato JSON legado e comportamentos caracterizados.
 - `src/test/resources/fixtures/midias-legado.json`: fixture sintética, sem dados pessoais reais.
 - Quatro classes `*CharacterizationTest.java`: caracterizam cadastro, busca, filtros, ordenação, persistência e datas.
-- `src/main/java/domain/{Obra,Registro,StatusRegistro,TipoObra}.java`: catálogo e diário pessoal em modelo independente do terminal.
+- `src/main/java/domain/{Work,UserRecord,RecordStatus,WorkType}.java`: catálogo e diário pessoal em modelo independente do terminal.
 - `src/test/java/domain/{ObraTest,RegistroTest}.java`: validações de domínio e regras de US04/US05 com relógio controlado.
 - Commits separados: `test: adiciona linha de base e testes de caracterizacao` e `feat: adiciona modelo de dominio Obra e Registro`.
 - Consulte `git log --oneline -n 3` para os hashes e histórico da branch.
@@ -33,21 +33,21 @@ Nenhum arquivo foi removido. As mudanças pré-existentes em `Main.java` e `.git
 
 - [x] A suíte anterior foi executada antes de alterar o domínio: 61 testes passaram.
 - [x] O legado foi caracterizado sem alteração de `src/main/java` no Passo 1.
-- [x] `Obra` separa metadados de catálogo do estado pessoal.
-- [x] `Registro` valida status, nota e resenha e usa `Clock` injetável.
+- [x] `Work` separa metadados de catálogo do estado pessoal.
+- [x] `UserRecord` valida status, nota e resenha e usa `Clock` injetável.
 - [x] Datas de conclusão são definidas ao concluir e removidas ao sair de concluído.
 - [x] Falhas de validação não alteram estado nem `dataAtualizacao`.
 - [x] Os testes Maven passam após o Passo 2: 80 testes, 0 falhas.
 - [x] Conversão entre modelos legados e domínio novo (Passo 3).
-- [ ] Interfaces de repositório do domínio e isolamento do estado de entrada (Passo 4).
+- [x] Interfaces de repositório do domínio e isolamento do estado de entrada (Passo 4).
 - [ ] Demais ajustes de inconsistências, README e revisão da CI (Passos 5–6).
 
 ## Decisões e pontos de atenção
 
 - Nota no novo domínio é `BigDecimal`, normalizada a uma casa decimal, entre `0.5` e `5.0`, em incrementos de `0.5`; `null` representa ausência.
-- O domínio novo exige `usuarioId` UUID para criar um `Registro`; o terminal legado não carrega esse campo. A política para associação futura dos registros legados a contas continua pendente.
+- O domínio novo exige `usuarioId` UUID para criar um `UserRecord`; o terminal legado não carrega esse campo. A política para associação futura dos registros legados a contas continua pendente.
 - Resenha vazia ou composta somente por espaços é normalizada para `null`; não foi aplicado limite de tamanho, pois MVP/PRD não especificam um.
-- Temporadas não fazem parte de `Obra`; permanecem no modelo legado e sua conversão será tratada no Passo 3.
+- Temporadas não fazem parte de `Work`; permanecem no modelo legado e sua conversão será tratada no Passo 3.
 - Não há migração de dados reais.
 
 ## Divergências e estado pré-existente
@@ -83,11 +83,11 @@ REST, Spring Boot, PostgreSQL, autenticação e frontend React não foram implem
 
 ### Arquivos criados, alterados e intocados
 
-- **Criados:** `src/main/java/domain/AvaliacaoTemporada.java` (nota opcional por temporada, UUID e validação); `src/main/java/domain/Serie.java` (média decimal derivada); `src/test/java/domain/SerieTest.java` (arredondamento, ausência de nota e validações).
-- **Alterados no domínio:** `src/main/java/domain/Obra.java` e `Registro.java` usam UUID; `Registro` exige proprietário UUID; `src/test/java/domain/ObraTest.java` e `RegistroTest.java` cobrem os novos invariantes.
-- **Alterados no terminal:** `src/main/java/controller/InputHelper.java`, `MidiaRegistrationService.java`, `model/Midia.java`, `Temporada.java`, `Livro.java`, `Filme.java` e `Serie.java` trocam apenas textos exibidos de “avaliação” por “nota”; `src/test/java/controller/InputHelperCharacterizationTest.java`, `MidiaCharacterizationTest.java`, `model/MidiaTest.java` e `TemporadaTest.java` verificam as mensagens.
+- **Criados:** `src/main/java/domain/SeasonRating.java` (nota opcional por temporada, UUID e validação); `src/main/java/domain/Series.java` (média decimal derivada); `src/test/java/domain/SeriesTest.java` (arredondamento, ausência de nota e validações).
+- **Alterados no domínio:** `src/main/java/domain/Work.java` e `UserRecord.java` usam UUID; `UserRecord` exige proprietário UUID; `src/test/java/domain/WorkTest.java` e `UserRecordTest.java` cobrem os novos invariantes.
+- **Alterados no terminal:** `src/main/java/controller/InputHelper.java`, `MediaRegistrationService.java`, `model/Media.java`, `Season.java`, `Book.java`, `Movie.java` e `Series.java` trocam apenas textos exibidos de “avaliação” por “nota”; os testes de caracterização verificam as mensagens.
 - **Documentação e higiene:** `docs/MVP.md`, `PRD.md` e `LEGACY.md` alinham regras; `README.md` descreve o estado e comandos; `.gitignore` ignora `*.tmp`; este relatório registra escopo, resultados e pendências.
-- **Intocados em comportamento/estrutura:** o modelo legado de `Temporada` e `src/test/resources/fixtures/midias-legado.json` permanecem sem alterações de dados, regras ou mapeamento. Não foi necessário adaptador legado; se houver um, notas inteiras de 1–5 convertem diretamente para `BigDecimal` sem perda.
+- **Intocados em comportamento/estrutura:** o modelo legado de `Season` e `src/test/resources/fixtures/midias-legado.json` permanecem sem alterações de dados, regras ou mapeamento. Não foi necessário adaptador legado; se houver um, notas inteiras de 1–5 convertem diretamente para `BigDecimal` sem perda.
 - **Intocados por decisão:** arquivos rastreados em `.idea/` não foram modificados. As cópias antigas de `PRD.md`, `MVP.md` e `BACKLOG.md` na raiz não estão presentes neste checkout; os documentos oficiais ficam em `docs/`, e nenhuma cópia foi removida.
 
 ### Divergências e resolução
@@ -101,8 +101,8 @@ REST, Spring Boot, PostgreSQL, autenticação e frontend React não foram implem
 
 - Antes: 93 testes passaram.
 - Depois: a suíte do Passo 3 passou com **110 testes**, sem falhas ou erros.
-- `ConversorLegado` converte livros e filmes para `Obra`/`Registro` e avaliações de temporadas para `domain.Serie`; a fixture legada verifica as contagens e os testes confirmam que a entrada não é modificada.
-- `Registro.legadoSemDono(...)` é público porque o conversor está no subpacote `domain.legacy`, que não pode acessar membros package-private de `domain`. O construtor público mantém a exigência de `usuarioId`; o factory reutiliza as mesmas validações de status e nota.
+- `LegacyConverter` converte livros e filmes para `Work`/`UserRecord` e avaliações de temporadas para `domain.Series`; a fixture legada verifica as contagens e os testes confirmam que a entrada não é modificada.
+- `UserRecord.legadoSemDono(...)` é público porque o conversor está no subpacote `domain.legacy`, que não pode acessar membros package-private de `domain`. O construtor público mantém a exigência de `usuarioId`; o factory reutiliza as mesmas validações de status e nota.
 - Arquivos do terminal, persistência Gson, menus e JSON não foram alterados.
 
 ### Fora do escopo e working tree preexistente
@@ -129,3 +129,20 @@ REST, Spring Boot, PostgreSQL, autenticação e frontend React não foram implem
 - **US07:** os critérios atuais de contagem são claros; falta definir o conjunto de dados/ambiente de referência para validar as estatísticas e a demonstração.
 
 As alterações desta revisão permanecem no working tree e não foram staged ou commitadas.
+
+## Passo 4 — isolamento do estado de entrada e repositórios
+
+- Branch usada: `chore/passo-4-conversao-legado`.
+- Antes: 110 testes passaram. Depois: **110 testes**, sem falhas ou erros.
+- O `Scanner` estático foi removido de `MediaController`. `MainMenu` cria um scanner por execução e o injeta no controlador e nos menus. O construtor que recebe apenas `Repository` mantém compatibilidade com os testes existentes usando um scanner de instância; `Main.java` permaneceu intocado durante o Passo 4.
+- Criados `src/main/java/domain/repository/WorkRepository.java` e `RecordRepository.java`, sem implementação de produção ou gravação de `Work`/`UserRecord`.
+- Alterados `src/main/java/controller/MediaController.java`, `src/main/java/view/MainMenu.java`, `docs/LEGACY.md` e este relatório.
+- Movido `FakeRepository.java` de `src/main/java/persistence/` para `src/test/java/persistence/`; o pacote permaneceu `persistence`, então os imports dos testes não mudaram.
+- Não foi criado `LegacyRepositoryAdapter`: `MediaRepositoryGson` já implementa diretamente a interface legada `persistence.Repository` e é o adaptador JSON existente, portanto uma segunda classe seria redundante.
+- `docs/LEGACY.md` descreve a criação e injeção do scanner. A instrução de execução não mudou, então `README.md` não foi alterado.
+
+## Renomeação de classes e pacotes
+
+- Os nomes das classes e arquivos em `src/main/java` foram traduzidos para inglês, assim como o pacote `domain.repository`. As referências em testes e documentação foram atualizadas; nomes de métodos, campos JSON e mensagens de terminal foram preservados.
+- `Main.java` teve somente a referência ao menu atualizada para `MainMenu`; não houve alteração no fluxo de inicialização.
+- Após a renomeação, os **110 testes** passaram e `.\mvnw.cmd -B -q compile` compilou o projeto.
