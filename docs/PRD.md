@@ -84,7 +84,7 @@ O escopo e os critérios verificáveis estão detalhados em [MVP.md](MVP.md). De
 
 ### Direção visual inicial
 
-Estas escolhas orientam a primeira versão funcional do frontend; são tokens conceituais, não valores finais de design. Não foram definidos códigos hexadecimais, escalas tipográficas nem regras detalhadas de contraste.
+Estas escolhas orientam a primeira versão funcional do frontend. O mockup desktop foi aprovado como referência de composição; não define todos os detalhes de design nem de implementação. Não foram definidos códigos hexadecimais, escalas tipográficas nem regras detalhadas de contraste.
 
 | Token ou padrão | Direção escolhida |
 | --- | --- |
@@ -93,10 +93,17 @@ Estas escolhas orientam a primeira versão funcional do frontend; são tokens co
 | `color.accent` | Terracota |
 | `font.display` | Bricolage Grotesque para títulos |
 | `font.body` | DM Sans para texto de interface e leitura |
-| Página inicial | Descobrir como página de entrada, com busca e catálogo em destaque |
+| Barra superior (desktop) | Barra verde-escura no topo |
+| Composição (desktop) | Fundo papel/creme; painel lateral e área principal de catálogo |
+| Ações e seleção | Terracota para ações e elementos selecionados |
+| Painel lateral (desktop) | Resumo do diário privado, estatísticas e itens em andamento da conta autenticada |
+| Área principal (desktop) | Busca e filtros de catálogo em destaque, seguidos de cartões de obras |
+| Página inicial | Descobrir como página de entrada |
 | Navegação principal | Acesso claro a Descobrir, Meu diário e Perfil |
 
-Bricolage Grotesque e DM Sans são a direção tipográfica escolhida; ambas estão disponíveis no Google Fonts. Definir fallback, carregamento, valores exatos de cor, estados, espaçamento e validação de contraste fará parte da implementação do frontend. Depois que as telas funcionais existirem, o sistema visual poderá ser refinado no Figma; esse refinamento não é pré-requisito para começar o backend nem para entregar a primeira interface funcional.
+Bricolage Grotesque e DM Sans são a direção tipográfica escolhida; ambas estão disponíveis no Google Fonts, e a combinação não deve ser substituída sem nova decisão. O mockup confirma apenas o layout desktop descrito acima. A adaptação mobile, os breakpoints, a especificação de acessibilidade e as regras detalhadas de contraste permanecem por definir; não inferi-las a partir da referência desktop. A referência também não define nem licencia capas: só usar imagens cuja origem, licença e atribuição tenham sido verificadas.
+
+Definir fallback, carregamento, valores exatos de cor, estados e espaçamento fará parte da implementação do frontend. Depois que as telas funcionais existirem, o sistema visual e as adaptações ainda abertas poderão ser refinados no Figma; esse refinamento é posterior à primeira interface funcional.
 
 ## 10. Stack e transição propostas
 
@@ -144,6 +151,7 @@ Para suportar várias contas privadas, a evolução deve separar ficha de catál
 - **Dados existentes:** não há dados reais a migrar.
 - **Hospedagem:** Vercel é a opção inicialmente considerada para a demonstração; a hospedagem do backend Java e do PostgreSQL precisa ser definida.
 - **Direção visual inicial:** paleta editorial papel/creme, verde profundo e terracota; Bricolage Grotesque nos títulos e DM Sans no corpo; página inicial Descobrir com busca e catálogo em destaque e navegação para Meu diário e Perfil. Tokens conceituais podem ser refinados no Figma depois da primeira interface funcional.
+- **Referência visual aprovada:** no desktop, barra superior verde-escura, fundo papel/creme, terracota para ações/seleção, painel lateral de diário privado/estatísticas/itens em andamento e área principal de busca, filtros e cartões de obras. A referência não decide mobile, acessibilidade detalhada, códigos de cor ou licenças de capas.
 - **Fases:** backend/API e persistência primeiro; frontend funcional React/Tailwind depois; refinamento visual no Figma posteriormente.
 
 ## 13. Decisões ainda pendentes
@@ -153,6 +161,7 @@ Para suportar várias contas privadas, a evolução deve separar ficha de catál
 3. **Contas e dados pessoais:** como funcionarão recuperação de conta, exclusão dos dados associados, retenção e backups?
 4. **Demonstração:** qual domínio será usado e como será dividida a hospedagem entre frontend na Vercel, API Java e PostgreSQL?
 5. **Acesso futuro:** cadastro de usuários externos será aberto ou por convite? Que permissões e controles terão colaboradores externos de catálogo?
+6. **Design responsivo e acessibilidade:** como a composição desktop será adaptada para mobile? Quais critérios detalhados de acessibilidade e contraste serão aplicados?
 
 ## 14. Critério de sucesso do MVP
 

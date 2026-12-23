@@ -19,7 +19,7 @@ Uma aplicação web responsiva para consultar obras brasileiras e manter um diá
 | Categorias | Curtas e documentários são catalogados como filmes; quadrinhos, como livros |
 | Séries | A série é uma única obra para busca, status e avaliação; sem diário de temporadas |
 | Perfil | Visão privada e contagens simples de registros concluídos, com totais por tipo |
-| Interface | Português, responsiva, React + Tailwind CSS; aplica a direção visual inicial definida no PRD |
+| Interface | Português, responsiva, React + Tailwind CSS; aplica a direção visual e o layout desktop de referência aprovados no PRD |
 | Serviço e dados | Java, API REST e PostgreSQL; migrações versionadas propostas |
 
 ## Não incluído
@@ -115,6 +115,9 @@ Funcionalidades sociais ou públicas; cadastro de usuários externos e colabora�
 - Vercel é a hospedagem inicialmente considerada para a demonstração, não uma decisão fechada; API Java e PostgreSQL ainda precisam de destino compatível e configuração definida.
 - O frontend funcional usa a paleta editorial papel/creme, verde profundo e terracota, Bricolage Grotesque para títulos e DM Sans para o corpo; códigos de cor e detalhes visuais podem ser refinados depois.
 - A página de entrada é Descobrir, com busca e catálogo em destaque e navegação principal para Descobrir, Meu diário e Perfil.
+- No desktop, a interface segue a referência aprovada: barra superior verde-escura; fundo papel/creme; terracota nas ações e seleções; painel lateral com diário privado, estatísticas e itens em andamento; área principal com busca, filtros e cartões de obras. O painel mostra apenas informações da conta autenticada.
+- O mockup só aprova a composição desktop. A adaptação mobile e os critérios detalhados de acessibilidade continuam a definir; não inferir breakpoints, comportamento responsivo ou soluções de acessibilidade da imagem.
+- A referência não autoriza nem define imagens de capa; só exibir capas após verificar a origem, licença e atribuição da imagem utilizada.
 - O fluxo de entrega é backend/API e persistência primeiro; frontend React/Tailwind funcional em seguida; refinamento de interface no Figma posteriormente. O trabalho visual no Figma não bloqueia a primeira versão funcional.
 - Segredos, senhas e dados pessoais reais não são incluídos em exemplos, fixtures versionadas ou demonstração.
 
